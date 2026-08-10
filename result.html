@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Prompt Analyzer - Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a2e;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #16213e;
+            padding: 40px;
+            border-radius: 15px;
+            width: 700px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+        h1 {
+            background: linear-gradient(to right, #e94560, #0f3460);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2em;
+        }
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(to right, #e94560, #0f3460);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px auto;
+            font-size: 2.5em;
+            font-weight: bold;
+        }
+        .feedback {
+            background-color: #1a1a2e;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .feedback p {
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+            background-color: #16213e;
+            font-size: 1em;
+            border-left: 3px solid #e94560;
+        }
+        .prompt-box {
+            background-color: #1a1a2e;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: left;
+            color: #a8a8b3;
+            font-style: italic;
+        }
+        .improved-box {
+            background-color: #1a1a2e;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: left;
+            border: 2px solid #e94560;
+        }
+        .improved-box h3 {
+            color: #e94560;
+        }
+        .improved-box p {
+            color: #a8ffb3;
+        }
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .back-button {
+            background: linear-gradient(to right, #e94560, #0f3460);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .download-form {
+            display: inline;
+        }
+        .download-button {
+            background: linear-gradient(to right, #0f3460, #e94560);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+        .grade {
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Prompt Analyzer Result</h1>
+
+        <p>Your Prompt:</p>
+        <div class="prompt-box">
+            "{{ prompt }}"
+        </div>
+
+        <p>TCOF Score:</p>
+        <div class="score-circle">
+            {{ score }}%
+        </div>
+
+        {% if score >= 90 %}
+            <p class="grade">Perfect Prompt!</p>
+        {% elif score >= 75 %}
+            <p class="grade">Good Prompt!</p>
+        {% elif score >= 50 %}
+            <p class="grade">Average Prompt!</p>
+        {% else %}
+            <p class="grade">Needs Improvement!</p>
+        {% endif %}
+
+        <div class="feedback">
+            <h3>Detailed Feedback:</h3>
+            {% for item in feedback %}
+                <p>{{ item }}</p>
+            {% endfor %}
+        </div>
+
+        {% if improved %}
+        <div class="improved-box">
+            <h3>Improved Prompt Suggestion:</h3>
+            <p>{{ improved }}</p>
+        </div>
+        {% endif %}
+
+        <div class="buttons">
+            <a href="/" class="back-button">Analyze Another!</a>
+            <form class="download-form" action="/download" method="POST">
+                <input type="hidden" name="prompt" value="{{ prompt }}">
+                <input type="hidden" name="score" value="{{ score }}">
+                {% for item in feedback %}
+                <input type="hidden" name="feedback" value="{{ item }}">
+                {% endfor %}
+                <input type="hidden" name="improved" value="{{ improved }}">
+                <button type="submit" class="download-button">Download Report!</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

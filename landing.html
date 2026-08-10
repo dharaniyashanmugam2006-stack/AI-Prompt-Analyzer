@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Prompt Analyzer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1a1a2e;
+            color: white;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: #16213e;
+        }
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #e94560;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            padding: 8px 20px;
+            border-radius: 5px;
+        }
+        .nav-links a:hover { background-color: #e94560; }
+        .btn-login { border: 1px solid #e94560; }
+        .btn-register { background-color: #e94560; }
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .hero h1 {
+            font-size: 3em;
+            background: linear-gradient(to right, #e94560, #0f3460);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2em;
+            color: #a8a8b3;
+            margin-bottom: 40px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        .btn-primary {
+            background: linear-gradient(to right, #e94560, #0f3460);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 15px 40px;
+            border: 2px solid #e94560;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 60px 50px;
+            flex-wrap: wrap;
+        }
+        .feature-card {
+            background-color: #16213e;
+            padding: 30px;
+            border-radius: 15px;
+            width: 250px;
+            text-align: center;
+            border: 1px solid #0f3460;
+        }
+        .feature-card h3 {
+            color: #e94560;
+            margin: 15px 0 10px;
+            font-size: 1.2em;
+        }
+        .feature-card p {
+            color: #a8a8b3;
+            font-size: 0.9em;
+        }
+        .icon { font-size: 2.5em; }
+        .how-it-works {
+            text-align: center;
+            padding: 60px 50px;
+            background-color: #16213e;
+        }
+        .how-it-works h2 {
+            font-size: 2em;
+            color: #e94560;
+            margin-bottom: 40px;
+        }
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .step {
+            width: 200px;
+            text-align: center;
+        }
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(to right, #e94560, #0f3460);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        .step p { color: #a8a8b3; font-size: 0.9em; }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #a8a8b3;
+            border-top: 1px solid #0f3460;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">AI Prompt Analyzer</div>
+        <div class="nav-links">
+            <a href="/login" class="btn-login">Login</a>
+            <a href="/register" class="btn-register">Register</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Analyze Your AI Prompts</h1>
+        <p>Get instant feedback on your prompts using the TCOF method!</p>
+        <div class="hero-buttons">
+            <a href="/register" class="btn-primary">Get Started Free!</a>
+            <a href="/login" class="btn-secondary">Login</a>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <div class="icon">🤖</div>
+            <h3>AI Analysis</h3>
+            <p>Real AI analyzes your prompts instantly!</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📊</div>
+            <h3>TCOF Score</h3>
+            <p>Get detailed score based on TCOF method!</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">💡</div>
+            <h3>Improved Prompt</h3>
+            <p>AI suggests better version of your prompt!</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon">📥</div>
+            <h3>PDF Report</h3>
+            <p>Download detailed analysis report!</p>
+        </div>
+    </div>
+
+    <div class="how-it-works">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Enter Prompt</h3>
+                <p>Type your AI prompt in the text box</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>AI Analyzes</h3>
+                <p>Our AI analyzes using TCOF method</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get Score</h3>
+                <p>Receive detailed feedback and score</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Download</h3>
+                <p>Download your analysis as PDF</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Built by Dharaniya | Google AI Essentials Project 2026</p>
+    </footer>
+</body>
+</html>
